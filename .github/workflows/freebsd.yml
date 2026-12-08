@@ -30,14 +30,22 @@ permissions:
 jobs:
   freebsd:
     # Intentionally tracked at @main (not SHA-pinned) so org-wide CI improvements, security fixes, and build optimizations propagate without PR churn across all craftapp repos.
-    uses: dotCooCoo/craft-common-actions/.github/workflows/freebsd.yml@2d96306545cb0d83f194941f234596af05832646
+    uses: dotCooCoo/craft-common-actions/.github/workflows/freebsd.yml@976388e71ac0c4346683b71d222e043e56231cc2
     with:
       architectures: '["x86_64"]'
       craft-fonts-ref: b076417b5880bd4154bd22f00695b1d28c6bea83
       skip-tests: true
       run-package-check: true
+  freebsd-fail:
+    uses: dotCooCoo/craft-common-actions/.github/workflows/freebsd.yml@976388e71ac0c4346683b71d222e043e56231cc2
+    with:
+      architectures: '["x86_64"]'
+      craft-fonts-ref: b076417b5880bd4154bd22f00695b1d28c6bea83
+      skip-tests: true
+      run-package-check: true
+      runtime-library-check: fail
   freebsd-alsa:
-    uses: dotCooCoo/craft-common-actions/.github/workflows/freebsd.yml@2d96306545cb0d83f194941f234596af05832646
+    uses: dotCooCoo/craft-common-actions/.github/workflows/freebsd.yml@976388e71ac0c4346683b71d222e043e56231cc2
     with:
       architectures: '["x86_64"]'
       craft-fonts-ref: b076417b5880bd4154bd22f00695b1d28c6bea83
